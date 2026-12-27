@@ -1,0 +1,12 @@
+[Unit]
+Description=slcan USB-CAN adapter -> can0 (auto-reconnect)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/can0-run.sh __CAN_TTY__ __SLCAN_SPEED__ can0
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
